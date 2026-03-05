@@ -1,0 +1,83 @@
+{
+    "smoke": {
+        "description": "Smoke test - fast test to check if the application is up and running",
+        "stages": [
+            { "duration": "30s", "target": 1 }
+        ],
+        "thresholds": {
+            "http_req_duration": ["p(95)<500"],
+            "http_req_failed": ["rate<0.01"],
+            "successful_orders_rate": ["rate==1.0"],
+            "successful_orders_count": ["count>=1"],
+            "checks": ["rate==1.0"]
+        }
+    },
+    "load": {
+        "description": "Load test - simulate typical user load to check performance under normal conditions",
+        "stages": [
+            { "duration": "10m", "target": 100 },
+            { "duration": "40m", "target": 100 },
+            { "duration": "10m", "target": 0 }
+        ],
+        "thresholds": {
+            "http_req_duration": ["p(95)<2000"],
+            "http_req_failed": ["rate<=0.01"],
+            "successful_orders_rate": ["rate>0.95"],
+            "successful_orders_count": ["count>=100"],
+            "checks": ["rate>0.95"]
+        }
+    },
+    "stress": {
+        "description": "Stress test - simulate high user load to identify breaking points",
+        "stages": [
+            { "duration": "10m", "target": 130 },
+            { "duration": "40m", "target": 130 },
+            { "duration": "10m", "target": 0 }
+        ],
+        "thresholds": {
+            "http_req_duration": ["p(95)<4000"],
+            "http_req_failed": ["rate<=0.05"],
+            "successful_orders_rate": ["rate>0.90"],
+            "successful_orders_count": ["count>200"],
+            "checks": ["rate>0.93"]
+        }
+    },
+    "spike": {
+        "description": "Spike test - simulate sudden increase in user load to check how the system handles spikes",
+        "stages": [
+            { "duration": "10m", "target": 90 },
+            { "duration": "10m", "target": 90 },
+            { "duration": "1m", "target": 150 },
+            { "duration": "5m", "target": 150 },
+            { "duration": "1m", "target": 90 },
+            { "duration": "10m", "target": 90 },
+            { "duration": "1m", "target": 150 },
+            { "duration": "5m", "target": 150 },
+            { "duration": "1m", "target": 90 },
+            { "duration": "10m", "target": 90 },
+            { "duration": "10m", "target": 0 }
+        ],
+        "thresholds": {
+            "http_req_duration": ["p(95)<3000"],
+            "http_req_failed": ["rate<=0.03"],
+            "successful_orders_rate": ["rate>0.92"],
+            "successful_orders_count": ["count>170"],
+            "checks": ["rate>0.94"]
+        }
+    },
+    "endurance": {
+        "description": "Endurance test - simulate continuous load over an extended period to check for memory leaks and performance degradation",
+        "stages": [
+            { "duration": "1h", "target": 80 },
+            { "duration": "6h", "target": 80 },
+            { "duration": "1h", "target": 0 }
+        ],
+        "thresholds": {
+            "http_req_duration": ["p(95)<2500"],
+            "http_req_failed": ["rate<=0.02"],
+            "successful_orders_rate": ["rate>0.94"],
+            "successful_orders_count": ["count>600"],
+            "checks": ["rate>0.96"]
+        }
+    }
+}

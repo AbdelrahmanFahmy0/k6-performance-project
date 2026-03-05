@@ -1,0 +1,20 @@
+{
+  "name": "k6-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "smoke": "k6 cloud run scripts/QuickPizza_Script.js -e TEST_TYPE=smoke",
+    "load": "k6 cloud run scripts/QuickPizza_Script.js -e TEST_TYPE=load",
+    "stress": "k6 cloud run scripts/QuickPizza_Script.js -e TEST_TYPE=stress",
+    "spike": "k6 cloud run scripts/QuickPizza_Script.js -e TEST_TYPE=spike",
+    "endurance": "k6 cloud run scripts/QuickPizza_Script.js -e TEST_TYPE=endurance"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/k6": "^1.6.0"
+  }
+}
