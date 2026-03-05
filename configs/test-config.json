@@ -2,7 +2,7 @@
     "smoke": {
         "description": "Smoke test - fast test to check if the application is up and running",
         "stages": [
-            { "duration": "30s", "target": 1 }
+            { "duration": "2m", "target": 1 }
         ],
         "thresholds": {
             "http_req_duration": ["p(95)<500"],

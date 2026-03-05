@@ -123,44 +123,40 @@ export function apiTest() {
     // Simulate user think time before registration from 7 to 12 seconds
     sleep(getRandomNumber(7, 12));
 
-    // Only perform registration and login in the first iteration
-    if (__ITER === 0) {
-
-        //////////////////////// User Registration \\\\\\\\\\\\\\\\\\\\\\\
-        group('User Registration', function () {
-            // Register a new user
-            const registerResponse = http.post(`${BASE_URL}/api/users`, userDataPayload, requestParams);
-            userRegistered = check(registerResponse, {
-                'Register response status is 201': (r) => {
-                    return r.status === 201
-                }
-            });
-            // If registration fails, log the error
-            if (!userRegistered) {
-                console.error('User registration failed.', registerResponse.status, registerResponse.body);
+    //////////////////////// User Registration \\\\\\\\\\\\\\\\\\\\\\\
+    group('User Registration', function () {
+        // Register a new user
+        const registerResponse = http.post(`${BASE_URL}/api/users`, userDataPayload, requestParams);
+        userRegistered = check(registerResponse, {
+            'Register response status is 201': (r) => {
+                return r.status === 201
             }
         });
+        // If registration fails, log the error
+        if (!userRegistered) {
+            console.error('User registration failed.', registerResponse.status, registerResponse.body);
+        }
+    });
 
-        sleep(getRandomNumber(5, 10));
+    sleep(getRandomNumber(5, 10));
 
-        //////////////////////// User Login \\\\\\\\\\\\\\\\\\\\\\\\\\
-        group('User Login', function () {
-            // Log in with the registered user credentials
-            const loginResponse = http.post(`${BASE_URL}/api/users/token/login`, userDataPayload, requestParams);
-            userLoggedIn = check(loginResponse, {
-                'Login response status is 200': (r) => r.status === 200,
-                'Login response has token': (r) => r.json('token') !== undefined
-            });
-            // if login succeeds, extract the token
-            if (userLoggedIn) {
-                token = loginResponse.json('token');
-            } else {
-                console.error('User login failed for user:', userData.username, loginResponse.status, loginResponse.body);
-            }
+    //////////////////////// User Login \\\\\\\\\\\\\\\\\\\\\\\\\\
+    group('User Login', function () {
+        // Log in with the registered user credentials
+        const loginResponse = http.post(`${BASE_URL}/api/users/token/login`, userDataPayload, requestParams);
+        userLoggedIn = check(loginResponse, {
+            'Login response status is 200': (r) => r.status === 200,
+            'Login response has token': (r) => r.json('token') !== undefined
         });
+        // if login succeeds, extract the token
+        if (userLoggedIn) {
+            token = loginResponse.json('token');
+        } else {
+            console.error('User login failed for user:', USERNAME, loginResponse.status, loginResponse.body);
+        }
+    });
 
-        sleep(getRandomNumber(10, 20));
-    }
+    sleep(getRandomNumber(10, 20));
 
     //////////////////////// Order Management \\\\\\\\\\\\\\\\\\\\\\\\\\
     group('Order Management', function () {
@@ -199,7 +195,7 @@ export function apiTest() {
             successfulOrdersCount.add(1); // Increment the successful orders counter
         } else {
             successfulOrdersRate.add(0);
-            console.error('Order placement failed for user:', userData.username, 'Response:', placeOrderResponse.body);
+            console.error('Order placement failed for user:', USERNAME, 'Response:', placeOrderResponse.body);
         }
 
         sleep(getRandomNumber(5, 8));
